@@ -1,0 +1,43 @@
+{
+  "devices": [
+    {
+      "ip": "192.0.2.10",
+      "adapter": "routeros",
+      "port": 443,
+      "verify_tls": true,
+      "username_env": "REST_ROUTEROS_USER",
+      "password_env": "REST_ROUTEROS_PASSWORD"
+    },
+    {
+      "ip": "192.0.2.20",
+      "adapter": "restconf",
+      "port": 443,
+      "verify_tls": true,
+      "username_env": "REST_RESTCONF_USER",
+      "password_env": "REST_RESTCONF_PASSWORD"
+    },
+    {
+      "ip": "192.0.2.30",
+      "name": "Example firewall",
+      "adapter": "cisco-asa",
+      "port": 443,
+      "verify_tls": true,
+      "username_env": "REST_ASA_USER",
+      "password_env": "REST_ASA_PASSWORD"
+    },
+    {
+      "ip": "192.0.2.40",
+      "adapter": "fortigate",
+      "vdom": "root",
+      "verify_tls": true,
+      "token_env": "REST_FORTIGATE_TOKEN"
+    },
+    {
+      "ip": "192.0.2.50",
+      "adapter": "panos",
+      "api_version": "11.1",
+      "verify_tls": true,
+      "token_env": "REST_PANOS_TOKEN"
+    }
+  ]
+}

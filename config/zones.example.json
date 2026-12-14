@@ -1,0 +1,9 @@
+{
+  "devices": {},
+  "host_groups": {},
+  "vpn_sites": [],
+  "deny_threshold": 20,
+  "inbound_record_threshold": 100,
+  "distributed_min_sources": 5,
+  "distributed_min_events": 100
+}

@@ -1,0 +1,13 @@
+.env*
+!.env.example
+secrets/
+__pycache__/
+*.sqlite3*
+*.pem
+*.key
+*.pfx
+
+config/*
+!config/discovery.example.json
+!config/zones.example.json
+!config/rest-devices.example.json

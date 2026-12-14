@@ -1,0 +1,22 @@
+# Release inputs only. Private deployment settings and data stay on the host.
+**
+!Dockerfile
+!LICENSE
+!app.py
+!discovery.py
+!rest_discovery.py
+!topology.py
+!zones.py
+!security_events.py
+!web/
+web/**
+!web/index.html
+!web/app.js
+!web/topology.js
+!web/style.css
+!.env.example
+!config/
+config/**
+!config/discovery.example.json
+!config/zones.example.json
+!config/rest-devices.example.json

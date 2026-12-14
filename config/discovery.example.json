@@ -1,0 +1,62 @@
+{
+  "enabled": false,
+  "interval": 300,
+  "max_devices": 24,
+  "scope": ["192.0.2.0/24", "198.51.100.10/32"],
+  "seeds": ["192.0.2.1"],
+  "snmp_profiles": [
+    {
+      "version": "v3",
+      "targets": ["192.0.2.0/24"],
+      "username": "replace-with-read-only-user",
+      "auth_passphrase": "replace-with-auth-passphrase",
+      "privacy_passphrase": "replace-with-privacy-passphrase"
+    },
+    {
+      "version": "v2c",
+      "targets": ["192.0.2.20/32"],
+      "community": "replace-with-read-only-community"
+    }
+  ],
+  "rest_credentials": {
+    "monitoring-account": {
+      "username": "replace-with-read-only-user",
+      "password": "replace-with-password"
+    },
+    "fortigate-reader": {
+      "token": "replace-with-fortigate-api-token"
+    },
+    "panos-reader": {
+      "token": "replace-with-panos-api-key"
+    }
+  },
+  "rest_devices": [
+    {
+      "ip": "198.51.100.10",
+      "adapter": "routeros",
+      "port": 443,
+      "verify_tls": true,
+      "credential": "monitoring-account"
+    },
+    {
+      "ip": "192.0.2.30",
+      "adapter": "restconf",
+      "verify_tls": true,
+      "credential": "monitoring-account"
+    },
+    {
+      "ip": "192.0.2.40",
+      "adapter": "fortigate",
+      "vdom": "root",
+      "verify_tls": true,
+      "credential": "fortigate-reader"
+    },
+    {
+      "ip": "192.0.2.50",
+      "adapter": "panos",
+      "api_version": "11.1",
+      "verify_tls": true,
+      "credential": "panos-reader"
+    }
+  ]
+}
