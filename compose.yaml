@@ -1,11 +1,13 @@
-name: dynnetflow-vision
-
 services:
-  app:
-    image: ${IMAGE:-docker.io/gentipjetri/dynnetflow-vision:0.4.0}
+  dynnetflow-vision:
+    image: docker.io/gentipjetri/dynnetflow-vision:0.4.0
+    container_name: dynnetflow-vision
     restart: unless-stopped
     init: true
-    env_file: .env
+
+    env_file:
+      - ./.env
+
     ports:
       # Dashboard HTTP
       - host_ip: "${HOST_BIND_IP:-127.0.0.1}"
@@ -22,28 +24,43 @@ services:
         published: "${SYSLOG_PORT:-5514}"
         target: 5514
         protocol: udp
+
     volumes:
-      - vision-data:/data
+      - dynnetflow-vision-data:/data
       - ./config:/config:ro
+
     read_only: true
+
     tmpfs:
       - /tmp:size=32m
-    cap_drop: [ALL]
-    security_opt: [no-new-privileges:true]
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
     mem_limit: 512m
-    cpus: 1.0
+
     stop_grace_period: 20s
+
     healthcheck:
-      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz',timeout=3)"]
+      test:
+        - CMD
+        - python
+        - -c
+        - "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.getenv('HTTP_PORT', '8080') + '/healthz', timeout=3)"
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 15s
+
     logging:
       driver: json-file
       options:
         max-size: "10m"
         max-file: "3"
+
 volumes:
-  vision-data:
-    name: netflow-vision_vision-data
+  dynnetflow-vision-data:
+    name: dynnetflow-vision-data
